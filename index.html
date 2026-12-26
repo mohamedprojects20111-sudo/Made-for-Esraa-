@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5d5e2">
+<title>رسالة إلى إسراء ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:24px 16px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:Tahoma,Arial,sans-serif;
+  background:linear-gradient(135deg,#fff0f5,#f3c9da,#fce8ef);
+  color:#71384f;
+}
+.container{width:100%;max-width:410px;text-align:center}
+.eyebrow{font:12px Georgia,serif;letter-spacing:4px;color:#9d5271;margin-bottom:22px}
+.envelope{
+  height:205px;position:relative;overflow:hidden;border-radius:7px;
+  margin-bottom:28px;background:#dfc79f;
+  box-shadow:0 12px 28px #87445b35
+}
+.envelope:before{
+  content:"";position:absolute;inset:0;background:#f0dfbf;
+  clip-path:polygon(0 0,100% 0,50% 65%)
+}
+.envelope:after{
+  content:"";position:absolute;bottom:0;left:0;width:0;height:0;
+  border-left:calc(min(50vw,205px)) solid transparent;
+  border-right:calc(min(50vw,205px)) solid transparent;
+  border-bottom:145px solid #d8bd94
+}
+.letter{
+  position:absolute;z-index:1;top:10px;left:7.5%;width:85%;height:82px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fffaf4;border-radius:5px;color:#8d5268;font-size:19px
+}
+.seal{
+  position:absolute;z-index:3;bottom:42px;left:calc(50% - 27px);
+  width:54px;height:54px;border-radius:50%;background:#96365d;
+  border:4px solid #f1d5c5;display:grid;place-items:center;color:#fff;font-size:25px
+}
+.title{font:12px Georgia,serif;letter-spacing:3px;color:#9d3159;margin-bottom:14px}
+.subtitle{font-size:13px;color:#a36d83;margin-bottom:16px}
+input{
+  width:90%;padding:14px;border:1px solid #d8a5ba;border-radius:30px;
+  outline:none;text-align:center;background:#fff9fc;color:#813b59;
+  font-size:17px;margin-bottom:17px
+}
+button{
+  display:block;width:60%;margin:auto;padding:13px;border:0;border-radius:30px;
+  background:linear-gradient(120deg,#9e2854,#6d1035);color:white;
+  letter-spacing:3px;font-size:14px;cursor:pointer
+}
+button:active{transform:scale(.97)}
+.error{color:#a52d54;font-size:13px;margin-top:12px;min-height:20px}
+#pictureArea{display:none;width:min(100%,340px);margin:18px auto 0}
+#puzzle{
+  width:100%;aspect-ratio:9/16;display:grid;
+  grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(6,1fr);
+  overflow:hidden;border-radius:12px;background:#f7dce8;
+  box-shadow:0 8px 30px #873d603d
+}
+.piece{
+  min-width:0;min-height:0;background-image:url("flowers.jpg");
+  background-repeat:no-repeat;background-size:400% 600%;
+  background-position:var(--pos);
+  opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.55);
+  transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .55s ease;
+  transition-delay:var(--delay)
+}
+.piece.assembled{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+.loading-text{font-size:14px;color:#983e62;margin-top:15px;animation:pulse 1.1s infinite}
+#message{display:none;margin:22px auto 0;animation:show 1.1s ease both}
+.message-card{
+  background:rgba(255,250,247,.96);padding:28px 21px;border-radius:15px;
+  box-shadow:0 8px 25px #87445b35;border:1px solid #efd2d9
+}
+.message-card h2{color:#9d3159;font-size:27px;margin:0 0 20px}
+.message-card p{color:#654b53;font-size:18px;line-height:2.15;margin:0}
+.bottom-heart{color:#a53660;font-size:19px;margin-top:20px}
+.footer{color:#a35b79;font:11px Georgia,serif;letter-spacing:2px;margin-top:25px}
+body.unlocked .eyebrow,body.unlocked .envelope,body.unlocked .title,
+body.unlocked .subtitle,body.unlocked input,body.unlocked button,body.unlocked .error{display:none}
+@keyframes pulse{50%{opacity:.45}}
+@keyframes show{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:380px){.message-card p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.piece{transition-duration:.01ms;transition-delay:0ms}}
+</style>
+</head>
+<body>
+<main class="container">
+  <div class="eyebrow">♡ A SECRET FOR YOU ♡</div>
+  <div class="envelope">
+    <div class="letter">رسالة خاصة</div>
+    <div class="seal">♥</div>
+  </div>
+  <div class="title">ENTER THE SECRET WORD</div>
+  <div class="subtitle">THERE IS SOMETHING FOR YOU ❤️</div>
+  <input id="password" type="password" placeholder="Password" autocomplete="off" aria-label="Password">
+  <button id="unlockButton" type="button">UNLOCK</button>
+  <div class="error" id="error" role="status"></div>
+
+  <section id="pictureArea" aria-label="صورة الورود تتجمع">
+    <div id="puzzle"></div>
+    <div class="loading-text">لحظة صغيرة... ❤️</div>
+  </section>
+
+  <section id="message">
+    <div class="message-card">
+      <h2>إسراء ❤️</h2>
+      <p>
+        أنا آسف والله، معرفش إنك هتزعلي مني،
+        إنتِ فهمتيني غلط خالص، والله أنا زعلان
+        من امبارح إني زعلتك، وما هاينش عليا
+        إنك تكوني زعلانة مني، سامحيني يا إسراء ❤️
+      </p>
+      <div class="bottom-heart">♥ حقك عليا ♥</div>
+    </div>
+  </section>
+  <div class="footer">MADE WITH LOVE ❤️</div>
+</main>
+
+<script>
+const PASSWORD = "sorry";
+const rows = 6, cols = 4;
+const passwordInput = document.getElementById("password");
+const error = document.getElementById("error");
+const puzzle = document.getElementById("puzzle");
+let started = false;
+
+function buildPuzzle(){
+  puzzle.innerHTML = "";
+  for(let row=0; row<rows; row++){
+    for(let col=0; col<cols; col++){
+      const piece = document.createElement("div");
+      piece.className = "piece";
+      piece.style.setProperty("--pos", `${(col/(cols-1))*100}% ${(row/(rows-1))*100}%`);
+      piece.style.setProperty("--x", `${(Math.random()-.5)*260}px`);
+      piece.style.setProperty("--y", `${(Math.random()-.5)*360}px`);
+      piece.style.setProperty("--r", `${(Math.random()-.5)*90}deg`);
+      piece.style.setProperty("--delay", `${(row*cols+col)*55}ms`);
+      puzzle.appendChild(piece);
+    }
+  }
+}
+
+function unlock(){
+  if(started) return;
+  if(passwordInput.value.trim().toLowerCase() !== PASSWORD){
+    error.textContent = "كلمة السر مش صحيحة ❤️";
+    passwordInput.focus();
+    return;
+  }
+  started = true;
+  document.body.classList.add("unlocked");
+  const area = document.getElementById("pictureArea");
+  area.style.display = "block";
+  buildPuzzle();
+
+  // نبدأ بتجميع قطع الصورة بالتتابع
+  requestAnimationFrame(() => {
+    setTimeout(() => {
+      document.querySelectorAll(".piece").forEach(piece => piece.classList.add("assembled"));
+    }, 100);
+  });
+
+  // بعد اكتمال حركة التجميع تظهر الرسالة
+  const animationTime = (rows * cols - 1) * 55 + 850;
+  setTimeout(() => {
+    document.getElementById("message").style.display = "block";
+    document.querySelector(".loading-text").style.display = "none";
+    document.getElementById("message").scrollIntoView({behavior:"smooth",block:"center"});
+  }, animationTime + 450);
+}
+
+document.getElementById("unlockButton").addEventListener("click", unlock);
+passwordInput.addEventListener("keydown", e => {
+  if(e.key === "Enter") unlock();
+});
+</script>
+</body>
+</html>
