@@ -1,33 +1,344 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>شجرة الأمنيات 🎄</title><link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js"></script><script defer src="app.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secret Message ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, Tahoma, sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 15%, #fff5f8 0%, transparent 35%),
+      radial-gradient(ellipse at 90% 80%, #f7c1d5 0%, transparent 35%),
+      #f8dce8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px 15px;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "🌸";
+    position: fixed;
+    font-size: 180px;
+    opacity: .13;
+    top: 5%;
+    right: -35px;
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+body::after {
+    content: "🌷";
+    position: fixed;
+    font-size: 170px;
+    opacity: .13;
+    bottom: 0;
+    left: -30px;
+    transform: rotate(20deg);
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.lock-icon {
+    color: #a64b70;
+    font-size: 16px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.envelope {
+    width: 100%;
+    height: 205px;
+    position: relative;
+    background: #dfc79f;
+    border-radius: 5px;
+    box-shadow: 0 12px 25px #87445b35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f0dfbf, #cbb18a);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    border-left: 195px solid transparent;
+    border-right: 195px solid transparent;
+    border-bottom: 145px solid #d8bd94;
+}
+
+.letter {
+    width: 85%;
+    height: 80px;
+    position: absolute;
+    top: 10px;
+    background: #fffaf4;
+    border-radius: 5px;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #8d5268;
+    font-size: 19px;
+}
+
+.seal {
+    position: absolute;
+    z-index: 3;
+    bottom: 42px;
+    width: 53px;
+    height: 53px;
+    border-radius: 50%;
+    background: #96365d;
+    border: 4px solid #f1d5c5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    box-shadow: 0 3px 8px #61304655;
+}
+
+.title {
+    color: #9d3159;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #a36d83;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 90%;
+    padding: 13px;
+    border: 1px solid #d8a5ba;
+    border-radius: 30px;
+    outline: none;
+    text-align: center;
+    background: #fff9fc;
+    color: #813b59;
+    font-size: 17px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+button {
+    display: block;
+    width: 60%;
+    margin: auto;
+    padding: 13px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #9e2854, #6d1035);
+    color: white;
+    letter-spacing: 3px;
+    font-family: Georgia, Tahoma, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #76213e40;
+    transition: .3s;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+.error {
+    color: #a52d54;
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    animation: show .9s ease;
+}
+
+.message-card {
+    background: #fffaf7;
+    padding: 30px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #87445b25;
+    border: 1px solid #efd2d9;
+}
+
+.message-card h2 {
+    color: #9d3159;
+    font-size: 27px;
+    margin: 0 0 22px;
+}
+
+.message-card p {
+    color: #654b53;
+    font-family: Tahoma, sans-serif;
+    font-size: 18px;
+    line-height: 2.2;
+    margin: 0;
+}
+
+.bottom-heart {
+    color: #a53660;
+    font-size: 23px;
+    margin-top: 22px;
+}
+
+.footer {
+    color: #a35b79;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-top: 30px;
+}
+
+@keyframes show {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 380px) {
+    .message-card p {
+        font-size: 16px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <div class="snow" aria-hidden="true">❄　　✦　　 ❄　　 ✧　　❄</div>
-  <main class="page">
-    <p class="eyebrow">A LITTLE CHRISTMAS MAGIC</p>
-    <h1>شجرة الأمنيات 🎄</h1>
-    <p class="intro">سيب رسالة حلوة وعلّق أمنيتك على الشجرة ✨</p>
-    <div class="tree-wrap">
-      <div class="star">★</div><div class="tree">🎄</div>
-      <div class="lights">🟡 🔴 🟡 🔵 🟣 🟡 🔴</div>
-      <div class="trunk"></div>
+
+<div class="container">
+
+    <div class="lock-icon">♡ A SECRET FOR YOU ♡</div>
+
+    <div class="envelope">
+        <div class="letter">
+            رسالة خاصة
+        </div>
+        <div class="seal">♥</div>
     </div>
-    <section class="panel">
-      <h2>اكتب رسالتك</h2>
-      <form id="messageForm">
-        <label for="sender">اسمك (اختياري)</label>
-        <input id="sender" maxlength="45" placeholder="اكتب اسمك أو سيبه فاضي">
-        <label for="message">رسالتك</label>
-        <textarea id="message" maxlength="700" required placeholder="اكتب أمنيتك أو رسالتك هنا..."></textarea>
-        <button id="sendBtn" type="submit">علّق رسالتك على الشجرة ✨</button>
-        <p id="status" role="status"></p>
-      </form>
-    </section>
-    <footer>مع أطيب الأمنيات ❤️</footer>
-  </main>
-</body></html>
+
+    <div class="title">
+        ENTER THE SECRET WORD
+    </div>
+
+    <div class="subtitle">
+        THERE IS SOMETHING FOR YOU ❤️
+    </div>
+
+    <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        autocomplete="off"
+    >
+
+    <button onclick="unlock()">
+        UNLOCK
+    </button>
+
+    <div class="error" id="error"></div>
+
+    <div id="message">
+
+        <div class="message-card">
+
+            <h2>إسراء ❤️</h2>
+
+            <p>
+                أنا آسف والله، معرفش إنك هتزعلي مني،
+                إنتِ فهمتيني غلط خالص، والله أنا زعلان
+                من امبارح إني زعلتك، وما هاينش عليا
+                إنك تكوني زعلانة مني، سامحيني يا إسراء ❤️
+            </p>
+
+            <div class="bottom-heart">
+                ♥ حقك عليا ♥
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOVE ❤️
+    </div>
+
+</div>
+
+<script>
+function unlock() {
+
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+    const error = document.getElementById("error");
+
+    if (password.toLowerCase() === "sorry") {
+
+        message.style.display = "block";
+        error.textContent = "";
+
+        document.querySelector("button").style.display = "none";
+        document.getElementById("password").style.display = "none";
+
+        document.querySelector(".title").style.display = "none";
+        document.querySelector(".subtitle").style.display = "none";
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    } else {
+
+        error.textContent = "كلمة السر مش صحيحة ❤️";
+
+    }
+}
+
+document.getElementById("password").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        unlock();
+    }
+});
+</script>
+
+</body>
+</html>
